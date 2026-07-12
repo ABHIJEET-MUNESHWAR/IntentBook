@@ -1,0 +1,19 @@
+[package]
+name = "intentbook-infra"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+intentbook-types = { workspace = true }
+intentbook-core = { workspace = true }
+async-trait = { workspace = true }
+futures = { workspace = true }
+dashmap = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+
+[dev-dependencies]
+intentbook-types = { workspace = true }

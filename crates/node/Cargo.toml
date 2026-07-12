@@ -1,0 +1,38 @@
+[package]
+name = "intentbook-node"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "intentbook-node"
+path = "src/main.rs"
+
+[dependencies]
+intentbook-types = { workspace = true }
+intentbook-resilience = { workspace = true }
+intentbook-core = { workspace = true }
+intentbook-infra = { workspace = true }
+intentbook-api = { workspace = true }
+tokio = { workspace = true }
+async-graphql = { workspace = true }
+async-graphql-axum = { workspace = true }
+axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+metrics = { workspace = true }
+metrics-exporter-prometheus = { workspace = true }
+clap = { workspace = true }
+dotenvy = { workspace = true }
+anyhow = { workspace = true }
+
+[dev-dependencies]
+criterion = { workspace = true }
+
+[[bench]]
+name = "book"
+harness = false

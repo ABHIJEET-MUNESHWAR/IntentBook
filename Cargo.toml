@@ -1,0 +1,53 @@
+# IntentBook — an EIP-712 signed-order (intent) orderbook service for Ethereum.
+#
+# A single Cargo workspace with a hexagonal crate graph:
+#   types → resilience → core → infra → api → node
+# Domain logic (`core`) never depends on the web/db frameworks; adapters live in
+# `infra`, the GraphQL surface in `api`, and the composition root in `node`.
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Abhijeet Ashok Muneshwar <openingknots@gmail.com>"]
+repository = "https://github.com/ABHIJEET-MUNESHWAR/IntentBook"
+
+[workspace.dependencies]
+intentbook-types = { path = "crates/types" }
+intentbook-resilience = { path = "crates/resilience" }
+intentbook-core = { path = "crates/core" }
+intentbook-infra = { path = "crates/infra" }
+intentbook-api = { path = "crates/api" }
+
+tokio = { version = "1", features = ["full"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+futures = "0.3"
+async-trait = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "1"
+anyhow = "1"
+async-graphql = { version = "7", features = ["chrono"] }
+async-graphql-axum = "7"
+axum = { version = "0.8", features = ["macros", "ws"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace", "timeout", "cors"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["json", "env-filter"] }
+metrics = "0.24"
+metrics-exporter-prometheus = "0.16"
+parking_lot = "0.12"
+dashmap = "6"
+clap = { version = "4", features = ["derive", "env"] }
+dotenvy = "0.15"
+chrono = { version = "0.4", features = ["serde"] }
+sha3 = "0.10"
+criterion = "0.5"
+proptest = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
