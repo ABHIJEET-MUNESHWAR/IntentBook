@@ -231,7 +231,11 @@ impl QueryRoot {
     ) -> async_graphql::Result<Vec<OrderView>> {
         let state = ctx.data::<AppState>()?;
         let owner = addr(&owner)?;
-        let orders = state.engine.orders_by_owner(&owner).await.map_err(map_err)?;
+        let orders = state
+            .engine
+            .orders_by_owner(&owner)
+            .await
+            .map_err(map_err)?;
         Ok(orders
             .iter()
             .map(|s| OrderView::from_stored(&s.order, s.status))
@@ -436,7 +440,9 @@ mod tests {
         };
         assert!(uid.starts_with("0x"));
 
-        let stats = schema.execute(Request::new("{ stats { total open } }")).await;
+        let stats = schema
+            .execute(Request::new("{ stats { total open } }"))
+            .await;
         assert!(stats.errors.is_empty());
 
         let depth_q = r#"{ bookDepth(tokenA: "0x0202020202020202020202020202020202020202", tokenB: "0x0303030303030303030303030303030303030303") { orders } }"#;
